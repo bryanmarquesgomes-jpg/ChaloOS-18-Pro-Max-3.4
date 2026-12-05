@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ChaloOS 18 Pro Max</title>
-  <style>
+  <style>* { box-sizing: border-box; font-family: sans-serif; user-select: none; }
+body { margin: 0; background: #0b0c10; display: flex; justify-content: center; align-items: center; min-height: 100dvh; color: #fff; }
+.phone-frame { width: 100vw; height: 100dvh; background: #11131a; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+@media (min-width: 600px) {
+  .phone-frame { width: 390px; height: 780px; max-height: 94vh; border: 12px solid #2c303a; border-radius: 44px; }
+}
+
   
   box-sizing: border-box;
   margin: 0;
