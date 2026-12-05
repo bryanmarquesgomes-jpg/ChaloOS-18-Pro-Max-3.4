@@ -1,30 +1,111 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ChaloOS 18 Pro Max</title>
-  <style>
-  * { box-sizing: border-box; font-family: sans-serif; user-select: none; margin: 0; padding: 0; }
-  body { margin: 0; background: #0b0c10; color: #fff; overflow: hidden; display: flex; justify-content: center; align-items: center; min-height: 100dvh; }
-  .phone-frame { width: 100vw; height: 100dvh; background: #11131a; position: relative; overflow: hidden; display: flex; flex-direction: column; }
-
-  #lock-screen input, #lock-screen button { max-width: 320px; width: 100%; }
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChaloOS 18 Pro Max</title>
+<style>
+  * { box-sizing: border-box; font-family: sans-serif; user-select: none; }
+  body { margin: 0; background: #0b0c10; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #fff; }
+    .phone-frame { width: 100vw; height: 100dvh; background: #11131a; position: relative; overflow: hidden; display: flex; flex-direction: column; }
   @media (min-width: 600px) {
-    .phone-frame {
-      width: 390px;
-      height: 780px;
-      zoom: 1.5;
-      border: 8px solid #2c303a;
-      border-radius: 36px;
-    }
-  }
-    
-    align-items: center !important;
-    min-height: 100dvh !important;
-  }
+    .phone-frame { width: 390px; height: 780px; zoom: 1.45; border: 10px solid #2c303a; border-radius: 40px; }
+   }
+  .status-bar { height: 32px; background: rgba(0,0,0,0.75); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; font-size: 12px; font-weight: bold; }
+  .notch { width: 110px; height: 18px; background: #000; border-radius: 0 0 12px 12px; }
+  .screen { flex: 1; background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); position: relative; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; }
+  .home-widget { background: rgba(0,0,0,0.68); border-radius: 18px; padding: 12px; margin-bottom: 14px; }
+  .home-widget div { display: flex; justify-content: space-between; margin: 3px 0; font-size: 13px; }
+  .vip-badge { background: gold; color: #000; padding: 2px 8px; border-radius: 10px; font-weight: 900; font-size: 11px; display: none; }
+  .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-bottom: 20px; }
+  .app-icon { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+  .icon-box { width: 58px; height: 58px; border-radius: 16px; display: flex; justify-content: center; align-items: center; font-size: 26px; margin-bottom: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+  .app-name { font-size: 11px; text-align: center; font-weight: 600; text-shadow: 0 1px 3px #000; }
+  .app-window { position: absolute; inset: 0; background: #141720; z-index: 5; display: none; flex-direction: column; padding: 15px; overflow-y: auto; }
+  .app-window.active { display: flex; }
+  .app-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 12px; }
+  .app-header h2 { margin: 0; font-size: 17px; }
+  .btn { background: #2979ff; color: #fff; border: none; padding: 8px 10px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px; }
+  .btn-green { background: #00c853; color: #000; }
+  .btn-gold { background: #ffd700; color: #000; }
+  .btn-red { background: #ff1744; }
+  .btn-purple { background: #aa00ff; }
+  input, select { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #333; background: #1f2430; color: #fff; margin-bottom: 8px; }
+  .card { background: #1e222d; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .nav-bar { height: 45px; background: #0b0d13; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #222; z-index: 10; }
+  .nav-btn { background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer; }
+  #gta-canvas { background: #2e3440; border: 2px solid #555; border-radius: 8px; width: 100%; height: 200px; display: block; margin-bottom: 8px; }
+  .dpad { display: grid; grid-template-columns: repeat(3, 45px); gap: 5px; justify-content: center; margin-top: 5px; }
+  .dpad button { height: 38px; font-size: 15px; }
+  #toast { position: fixed; top: 35px; left: 50%; transform: translateX(-50%); background: #00e676; color: #000; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; z-index: 99999; display: none; text-align: center; width: 85%; }
+  #float-btn { position: fixed; right: 18px; top: 45%; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #aa00ff, #ff1744); border: 2px solid #fff; color: #fff; font-size: 24px; display: none; justify-content: center; align-items: center; z-index: 9990; box-shadow: 0 4px 15px rgba(0,0,0,0.8); }
+  #float-menu { position: fixed; left: 10px; right: 10px; bottom: 55px; height: 58vh; background: rgba(17, 23, 31, 0.88); backdrop-filter: blur(6px); border: 2px solid #2c3847; border-radius: 14px; z-index: 9995; display: none; flex-direction: column; overflow: hidden; }
+  .m-hdr { background: #1a222d; padding: 10px; text-align: center; border-bottom: 1px solid #2c3847; position: relative; }
+  .m-cat { background: #232d3b; color: #fff; text-align: center; font-size: 12px; font-weight: bold; padding: 5px; margin: 6px 0; border-radius: 4px; }
+  .tg-row { display: flex; justify-content: space-between; align-items: center; background: rgba(24, 32, 42, 0.92); padding: 8px 10px; border-bottom: 1px solid #263241; font-size: 12px; }
+  .sw { position: relative; display: inline-block; width: 44px; height: 22px; flex-shrink: 0; }
+  .sw input { opacity: 0; width: 0; height: 0; }
+  .sl { position: absolute; cursor: pointer; inset: 0; background: #455a64; transition: .2s; border-radius: 22px; }
+  .sl:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #fff; transition: .2s; border-radius: 50%; }
+  input:checked + .sl { background: #00e676; }
+  input:checked + .sl:before { transform: translateX(22px); }
+  .m-foot { display: flex; justify-content: space-between; background: #1a222d; padding: 8px 14px; border-top: 1px solid #2c3847; }
+  .m-foot button { background: none; border: none; color: #fff; font-weight: bold; font-size: 12px; cursor: pointer; }
+  .status-bar {
+  cursor: pointer;
 }
+
+#control-center {
+  position: absolute;
+  top: -320px;
+  left: 12px;
+  right: 12px;
+  background: rgba(20, 22, 28, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 14px;
+  color: #fff;
+  z-index: 9000;
+  transition: top 0.3s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+}
+
+#control-center.open {
+  top: 38px;
+}
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cc-btn {
+  background: #2a2e38;
+  color: #fff;
+  border: none;
+  padding: 10px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cc-btn.active {
+  background: #00e676;
+  color: #000;
+}
+
+#brightness-overlay {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8999;
+}
+
 </style>
 </head>
 <body>
@@ -1450,7 +1531,7 @@ renderizarResenhas(appAtualNome, info.reviews);
       var eq = state.equipped || [];
 
       var head = eq.indexOf("👻 Headless") > -1 ? "👤❌" : (eq.indexOf("👑 Dominus") > -1 ? "👑😈" : "😎");
-      var hand = eq.indexOf("🌈 Espada Arco-Íris") > -1 ? "🌈⚔️" : (eq.indexOf("⚔️ Espada") > -1 ? "⚔️" : (eq.indexOf("🪓 Machado") > -1 ? "??" : ""));
+      var hand = eq.indexOf("🌈 Espada Arco-Íris") > -1 ? "🌈⚔️" : (eq.indexOf("⚔️ Espada") > -1 ? "⚔️" : (eq.indexOf("🪓 Machado") > -1 ? "🪓" : ""));
       var foot = eq.indexOf("👢 Super Velocidade") > -1 ? "👢⚡" : "";
 
       if (stage) stage.innerText = head + " " + hand + " " + foot;
